@@ -13,6 +13,7 @@
 | 5 | Code Review | 6/10 → 10/10, sześć uwag R1–R6 – sekcja 5 i `docs/code_review.md` |
 | 6 | Refaktoryzacja | 6 poprawek z porównaniem „przed / po” – sekcja 6 |
 | 7 | Wnioski | sekcja 7 |
+| 8 | Role i podział pracy | sekcja 8 |
 
 ---
 
@@ -323,3 +324,15 @@ atrybut klasy w teście (`ClassVar`), które poprawiono.
   i w razie potrzeby ją cofnąć.
 - **Wydajność:** usunięcie powtórzonej analizy spaCy (R4) trzykrotnie zmniejsza liczbę wywołań modelu,
   co przy ok. 5 tys. tweetów jest odczuwalne.
+
+## 8. Role i podział pracy
+
+> Do uzupełnienia przez zespół – imiona, role i zadania muszą odpowiadać rzeczywistemu podziałowi pracy
+> (zgodnie z Jirą i harmonogramem `docs/harmonogram.xlsx`).
+
+| Osoba | Rola w zespole | Zakres prac w tym zadaniu |
+|-------|----------------|---------------------------|
+| Kamil Budzeń | _(np. programista)_ | Implementacja modułu `tweet_analysis`, testy, refaktoryzacja po Code Review, raport |
+| _(imię)_ | _(np. recenzent / Code Reviewer)_ | Przegląd kodu wg listy kontrolnej, akceptacja Pull Requesta |
+| _(imię)_ | _(np. Scrum Master)_ | _(np. organizacja spotkań, prowadzenie Jiry)_ |
+| _(imię)_ | _(rola)_ | _(zakres prac)_ |
