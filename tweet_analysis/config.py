@@ -28,10 +28,12 @@ REQUIRED_COLUMNS = (
 class Settings:
     input_path: Path
     output_path: Path
+    chart_path: Path
 
     @classmethod
     def from_env(cls) -> "Settings":
         return cls(
             input_path=Path(os.getenv("TWEETS_INPUT", "dane1 (3).csv")),
             output_path=Path(os.getenv("TWEETS_OUTPUT", "dane_przetworzone.csv")),
+            chart_path=Path(os.getenv("TWEETS_CHART", "tweets_per_weekday.png")),
         )
