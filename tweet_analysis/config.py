@@ -1,4 +1,4 @@
-"""Konfiguracja modułu – stałe i ścieżki.
+"""Konfiguracja modułu - stałe i ścieżki.
 
 Ścieżki można nadpisać zmiennymi środowiskowymi, dzięki czemu w kodzie
 nie są zapisane żadne lokalne ani poufne dane.

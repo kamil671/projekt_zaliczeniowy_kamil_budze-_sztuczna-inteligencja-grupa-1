@@ -27,6 +27,6 @@ def test_add_derived_columns(raw_tweets):
 
 
 def test_invalid_publication_date_gives_no_weekday(raw_tweets):
-    raw_tweets.loc[0, "created_at"] = "Tue – brak poprawnej daty"
+    raw_tweets.loc[0, "created_at"] = "Tue - brak poprawnej daty"
 
     assert pd.isna(add_derived_columns(raw_tweets)["dzien_tygodnia"].iloc[0])

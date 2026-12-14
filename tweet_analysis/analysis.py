@@ -4,7 +4,6 @@ import pandas as pd
 
 from .exceptions import DataValidationError
 
-
 DERIVED_COLUMNS = ("dzien_tygodnia", "user_created_at_dt")
 RANKING_COLUMNS = ("favorite_count", "retweet_count")
 
@@ -16,7 +15,7 @@ class TweetAnalyzer:
         missing = [column for column in DERIVED_COLUMNS if column not in tweets.columns]
         if missing:
             raise DataValidationError(
-                f"Brak kolumn pochodnych ({', '.join(missing)}) – "
+                f"Brak kolumn pochodnych ({', '.join(missing)}) - "
                 "przygotuj dane funkcją add_derived_columns()."
             )
         self._tweets = tweets
@@ -52,7 +51,7 @@ class TweetAnalyzer:
     def most_common_weekday(self) -> str:
         weekdays = self._tweets["dzien_tygodnia"].dropna()
         if weekdays.empty:
-            raise DataValidationError("Brak dat publikacji – nie można wyznaczyć dnia.")
+            raise DataValidationError("Brak dat publikacji - nie można wyznaczyć dnia.")
         return weekdays.mode()[0]
 
     def tweets_per_weekday(self, order: list[str]) -> pd.Series:

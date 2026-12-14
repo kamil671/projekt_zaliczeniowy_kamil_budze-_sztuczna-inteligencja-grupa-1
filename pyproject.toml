@@ -1,0 +1,20 @@
+[project]
+name = "tweet-analysis"
+version = "0.1.0"
+description = "Moduł przetwarzania i analizy danych tweetów"
+requires-python = ">=3.10"
+dependencies = ["pandas>=2.0", "matplotlib>=3.7"]
+
+[project.optional-dependencies]
+ner = ["spacy>=3.7"]
+dev = ["pytest>=7.0", "ruff>=0.5"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

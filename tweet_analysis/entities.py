@@ -1,4 +1,4 @@
-"""Rozpoznawanie nazw własnych (NER) – opcjonalne, wymaga biblioteki spaCy."""
+"""Rozpoznawanie nazw własnych (NER) - opcjonalne, wymaga biblioteki spaCy."""
 
 from collections.abc import Callable, Iterable
 

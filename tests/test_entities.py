@@ -1,4 +1,5 @@
 from types import SimpleNamespace
+from typing import ClassVar
 
 import pandas as pd
 
@@ -8,7 +9,7 @@ from tweet_analysis.entities import add_named_entities
 class FakeNlp:
     """Zastępuje model spaCy: rozpoznaje encje na podstawie słownika."""
 
-    KNOWN = {"Trzaskowski": "persName", "Warszawa": "placeName", "Sejm": "orgName"}
+    KNOWN: ClassVar[dict[str, str]] = {"Trzaskowski": "persName", "Warszawa": "placeName", "Sejm": "orgName"}
 
     def __init__(self):
         self.processed = []
