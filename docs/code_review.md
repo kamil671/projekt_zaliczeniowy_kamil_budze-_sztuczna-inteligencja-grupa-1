@@ -61,3 +61,16 @@ i `OSError` (brak modelu) – to jedyne przypadki, w których komunikat jest pra
   nazywa się plik w repozytorium.
 - `most_common_weekday` przy remisie zwraca pierwszy dzień wg kolejności alfabetycznej (zachowanie
   `pandas.Series.mode`) – akceptowalne.
+
+## Status po refaktoryzacji
+
+| Uwaga | Commit z poprawką | Status |
+|-------|-------------------|--------|
+| R1 | `abbe6a1` Refaktoryzacja R1: wyznaczaj dzień tygodnia z parsowanej daty | ✅ poprawione |
+| R2, R3 | `83b5b93` Refaktoryzacja R2, R3: wspólny ranking i walidacja w TweetAnalyzer | ✅ poprawione |
+| R4 | `931182a` Refaktoryzacja R4: jedno przejście spaCy na każdy tekst | ✅ poprawione |
+| R5, R6 | `a236c0f` Refaktoryzacja R5, R6: podział main() i zawężenie obsługi wyjątków | ✅ poprawione |
+| standard | `1ddb8f3` Ujednolić formatowanie kodu konfiguracją ruff | ✅ dodane |
+
+Ponowny przegląd: lista kontrolna **10/10**, `ruff check` bez uwag, 27/27 testów przechodzi.
+Decyzja: **zaakceptowano – można scalić z `main`.**
