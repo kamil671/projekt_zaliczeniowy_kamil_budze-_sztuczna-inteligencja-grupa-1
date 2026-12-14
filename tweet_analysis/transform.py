@@ -6,16 +6,8 @@ import pandas as pd
 
 from .config import TWITTER_DATE_FORMAT
 
-POLISH_WEEKDAYS = {
-    "Mon": "Poniedziałek",
-    "Tue": "Wtorek",
-    "Wed": "Środa",
-    "Thu": "Czwartek",
-    "Fri": "Piątek",
-    "Sat": "Sobota",
-    "Sun": "Niedziela",
-}
-WEEKDAY_ORDER = list(POLISH_WEEKDAYS.values())
+# Kolejność zgodna z pandas.Series.dt.dayofweek (0 = poniedziałek).
+WEEKDAY_ORDER = ["Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota", "Niedziela"]
 
 POLISH_STOP_WORDS = frozenset(
     {"a", "i", "o", "w", "z", "na", "że", "się", "do", "tak", "nie", "za", "ale", "po", "dla"}
@@ -33,7 +25,8 @@ def parse_twitter_dates(values: pd.Series) -> pd.Series:
 def add_derived_columns(df: pd.DataFrame) -> pd.DataFrame:
     """Zwraca kopię danych z kolumnami wyliczonymi na potrzeby analiz."""
     result = df.copy()
-    result["dzien_tygodnia"] = result["created_at"].str[:3].map(POLISH_WEEKDAYS)
+    created_at = parse_twitter_dates(result["created_at"])
+    result["dzien_tygodnia"] = created_at.dt.dayofweek.map(dict(enumerate(WEEKDAY_ORDER)))
     result["user_created_at_dt"] = parse_twitter_dates(result["user_created_at"])
     result["user_created_at_month"] = result["user_created_at_dt"].dt.month
     result["text_without_stopwords"] = result["text"].apply(remove_stop_words)
