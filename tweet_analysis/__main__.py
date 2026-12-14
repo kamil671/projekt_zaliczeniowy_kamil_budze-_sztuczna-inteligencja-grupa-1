@@ -5,7 +5,7 @@ from pathlib import Path
 
 from .analysis import TweetAnalyzer
 from .config import Settings
-from .entities import add_named_entities
+from .entities import add_named_entities, load_spacy_pipeline
 from .exceptions import TweetAnalysisError
 from .loader import load_tweets
 from .report import plot_tweets_per_weekday, save_processed
@@ -23,7 +23,7 @@ def main(argv: list[str]) -> int:
         return 1
 
     try:
-        tweets = add_named_entities(tweets)
+        tweets = add_named_entities(tweets, load_spacy_pipeline())
     except Exception:
         print("Zainstaluj model spaCy 'pl_core_news_sm', aby uruchomić NER.")
 
