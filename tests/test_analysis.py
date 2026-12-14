@@ -52,3 +52,19 @@ def test_tweets_per_weekday_fills_missing_days(analyzer):
     assert counts.index.tolist() == WEEKDAY_ORDER
     assert counts["Środa"] == 2
     assert counts["Niedziela"] == 0
+
+
+@pytest.mark.parametrize("n", [0, -1, 2.5])
+def test_top_by_rejects_invalid_n(analyzer, n):
+    with pytest.raises(ValueError):
+        analyzer.top_by("favorite_count", n)
+
+
+def test_top_by_rejects_unknown_column(analyzer):
+    with pytest.raises(ValueError, match="text"):
+        analyzer.top_by("text")
+
+
+def test_analyzer_requires_derived_columns(raw_tweets):
+    with pytest.raises(DataValidationError, match="add_derived_columns"):
+        TweetAnalyzer(raw_tweets)
