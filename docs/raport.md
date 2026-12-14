@@ -147,7 +147,7 @@ def from_env(cls) -> "Settings":
 ## 4. Git
 
 Gałąź funkcjonalna: `claude/eloquent-goodall-v90kau` → `main`
-Pull Request: _(link do uzupełnienia po utworzeniu PR na GitHub)_
+Pull Request: https://github.com/kamil671/projekt_zaliczeniowy_kamil_budze-_sztuczna-inteligencja-grupa-1/pull/1
 
 | Commit | Opis | Etap |
 |--------|------|------|
